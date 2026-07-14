@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remaining Time</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button{
+            padding: 10px;
+            font-size: 18px;
+            margin: 10px;
+        }
+
+        #result{
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Event Countdown</h2>
+
+    <input type="date" id="eventDate">
+    <br>
+
+    <button onclick="remainingTime()">Remaining Time</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        let timer;
+
+        function remainingTime(){
+
+            clearInterval(timer);
+
+            timer = setInterval(function(){
+
+                let eventDate = new Date(document.getElementById("eventDate").value);
+                let today = new Date();
+
+                let difference = eventDate - today;
+
+                if(difference <= 0){
+                    document.getElementById("result").innerHTML = "Event Started!";
+                    clearInterval(timer);
+                    return;
+                }
+
+                let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+                let hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                let minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+
+                let seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("result").innerHTML =
+                "Remaining Days: " + days + "<br>" +
+                "Remaining Hours: " + hours + "<br>" +
+                "Remaining Minutes: " + minutes + "<br>" +
+                "Remaining Seconds: " + seconds;
+
+            },1000);
+
+        }
+
+    </script>
+
+</body>
+</html>
